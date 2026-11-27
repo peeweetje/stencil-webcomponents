@@ -10,29 +10,57 @@
   "unpkg": "dist/stencil-components/stencil-components.esm.js",
   "exports": {
     ".": {
-      "import": "./dist/stencil-components/stencil-components.esm.js",
-      "require": "./dist/stencil-components/stencil-components.cjs.js"
-    },
+    "import": "./dist/stencil-components/stencil-components.esm.js",
+    "require": "./dist/stencil-components/stencil-components.cjs.js"
+  },
     "./my-component": {
       "import": "./dist/components/my-component.js",
       "types": "./dist/components/my-component.d.ts"
     },
+    "./pv-accordion-component": {
+      "import": "./dist/components/pv-accordion-component.js",
+      "types": "./dist/components/pv-accordion-component.d.ts"
+    },
+    "./pv-badge-component": {
+      "import": "./dist/components/pv-badge-component.js",
+      "types": "./dist/components/pv-badge-component.d.ts"
+    },
+    "./pv-button-component": {
+      "import": "./dist/components/pv-button-component.js",
+      "types": "./dist/components/pv-button-component.d.ts"
+    },
+    "./pv-card-component": {
+      "import": "./dist/components/pv-card-component.js",
+      "types": "./dist/components/pv-card-component.d.ts"
+    },
+    "./pv-input-component": {
+      "import": "./dist/components/pv-input-component.js",
+      "types": "./dist/components/pv-input-component.d.ts"
+    },
+    "./pv-legend-component": {
+      "import": "./dist/components/pv-legend-component.js",
+      "types": "./dist/components/pv-legend-component.d.ts"
+    },
+    "./pv-modal-component": {
+      "import": "./dist/components/pv-modal-component.js",
+      "types": "./dist/components/pv-modal-component.d.ts"
+    },
+    "./pv-table-component": {
+      "import": "./dist/components/pv-table-component.js",
+      "types": "./dist/components/pv-table-component.d.ts"
+    },
     "./legend-component": {
-      "import": "./dist/components/legend-component.js",
-      "types": "./dist/components/legend-component.d.ts"
+      "import": "./dist/components/pv-legend-component.js",
+      "types": "./dist/components/pv-legend-component.d.ts"
     },
     "./table-component": {
-      "import": "./dist/components/table-component.js",
-      "types": "./dist/components/table-component.d.ts"
+      "import": "./dist/components/pv-table-component.js",
+      "types": "./dist/components/pv-table-component.d.ts"
     },
     "./loader": {
       "import": "./loader/index.js",
-      "require": "./loader/index.cjs",
+      "require": "./loader/index.cjs.js",
       "types": "./loader/index.d.ts"
-    },
-    "./dist/custom-elements/index.js": {
-      "import": "./dist/custom-elements/index.js",
-      "types": "./dist/custom-elements/index.d.ts"
     }
   },
   "repository": {
