@@ -10,8 +10,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "storybook": "yarn workspace stencil-components build && storybook dev -p 6006",
+    "build-storybook": "yarn workspace stencil-components build && storybook build"
   },
   "dependencies": {
     "stencil-components": "workspace:*"
