@@ -29,14 +29,125 @@
     </aside>
 
     <main class="content">
-      <h1>Introduction</h1>
-      <p>Welcome to the Stencil component library documentation. Select a component from the sidebar to view its demo
-        and details.</p>
-
-      <div class="component-preview">
-        <my-component first="Stencil" middle="'Don't call me a framework'" last="JS"></my-component>
+      <div class="hero">
+        <p class="hero-eyebrow">Stencil Web Components &bull; v0.0.2</p>
+        <h1>Build once, use everywhere</h1>
+        <p class="hero-lead">
+          A reusable component library built with Stencil.js. Every component compiles to a
+          standard Web Component, so it works natively in the browser and integrates with
+          React, Vue, Angular, Svelte &mdash; or no framework at all.
+        </p>
+        <pv-button-component id="hero-modal-btn" variant="primary">Open demo modal</pv-button-component>
       </div>
+
+      <h2>Why Stencil?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Framework agnostic</h3>
+          <p>Same <code>&lt;pv-*&gt;</code> tags work in any stack.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Shadow DOM</h3>
+          <p>Styles are fully encapsulated &mdash; no leaks in or out.</p>
+        </div>
+        <div class="feature-card">
+          <h3>TypeScript first</h3>
+          <p>Type definitions generated automatically on build.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Small &amp; fast</h3>
+          <p>Minimal runtime, lazy-loadable components.</p>
+        </div>
+      </div>
+
+      <h2>Components</h2>
+      <p>Eight components so far, all prefixed with <code>pv-</code>. Click a card to open its demo page.</p>
+      <div class="component-grid">
+        <a class="component-card" href="accordion.html">
+          <strong>Accordion</strong>
+          <span>Expandable sections, single or multiple open.</span>
+          <code>&lt;pv-accordion-component&gt;</code>
+        </a>
+        <a class="component-card" href="badge.html">
+          <strong>Badge</strong>
+          <span>Status labels in 6 variants.</span>
+          <code>&lt;pv-badge-component&gt;</code>
+        </a>
+        <a class="component-card" href="button.html">
+          <strong>Button</strong>
+          <span>Variants, sizes and states.</span>
+          <code>&lt;pv-button-component&gt;</code>
+        </a>
+        <a class="component-card" href="card.html">
+          <strong>Card</strong>
+          <span>Header, media, body and footer slots.</span>
+          <code>&lt;pv-card-component&gt;</code>
+        </a>
+        <a class="component-card" href="input.html">
+          <strong>Input</strong>
+          <span>Label, validation and helper text.</span>
+          <code>&lt;pv-input-component&gt;</code>
+        </a>
+        <a class="component-card" href="legend.html">
+          <strong>Legend</strong>
+          <span>Color legend for charts.</span>
+          <code>&lt;pv-legend-component&gt;</code>
+        </a>
+        <a class="component-card" href="modal.html">
+          <strong>Modal</strong>
+          <span>Dialog with backdrop handling.</span>
+          <code>&lt;pv-modal-component&gt;</code>
+        </a>
+        <a class="component-card" href="table.html">
+          <strong>Table</strong>
+          <span>Sorting, filtering, pagination.</span>
+          <code>&lt;pv-table-component&gt;</code>
+        </a>
+      </div>
+
+      <h2>Quick start</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Run the dev server</h3>
+          <pre><code>yarn start</code></pre>
+        </div>
+        <div class="step">
+          <h3>2. Plain HTML</h3>
+          <pre><code>&lt;pv-button-component variant="primary"&gt;Click me&lt;/pv-button-component&gt;
+&lt;pv-input-component label="Name" placeholder="Jane"&gt;&lt;/pv-input-component&gt;</code></pre>
+        </div>
+        <div class="step">
+          <h3>3. React</h3>
+          <pre><code>import { Button, Input } from 'react-library';
+
+&lt;Button variant="primary" onClick={save}&gt;Save&lt;/Button&gt;
+&lt;Input label="Name" value={name} onChange={setName} /&gt;</code></pre>
+        </div>
+      </div>
+
+      <pv-modal-component id="demo-modal" modal-title="Hello from the library">
+        <p>This modal is a real <code>&lt;pv-modal-component&gt;</code> running on this page.</p>
+        <div slot="footer"><pv-button-component id="demo-modal-close" variant="outline" size="small">Close</pv-button-component></div>
+      </pv-modal-component>
     </main>
+    <script>
+      (function () {
+        function wire() {
+          var openBtn = document.getElementById('hero-modal-btn');
+          var modal = document.getElementById('demo-modal');
+          var closeBtn = document.getElementById('demo-modal-close');
+          if (openBtn && modal) {
+            openBtn.addEventListener('buttonClick', function () { modal.setAttribute('is-open', ''); });
+          }
+          if (closeBtn && modal) {
+            closeBtn.addEventListener('buttonClick', function () { modal.removeAttribute('is-open'); });
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', wire);
+        } else { wire(); }
+      })();
+    </script>
   </div>
 </body>
 </html>
