@@ -194,6 +194,12 @@ When serving the built files from your own static host, load the Stencil bundle 
 <script type="module" src="/path-to-stencil-components/dist/stencil-components/stencil-components.esm.js"></script>
 
 <pv-button-component variant="primary" size="large">Click Me</pv-button-component>
+<pv-input-component
+  label="Email"
+  type="email"
+  placeholder="you@example.com"
+  helper-text="We will never share your email."
+></pv-input-component>
 ```
 
 For an application using a bundler, import the loader and register the components once at startup:
@@ -211,6 +217,14 @@ import { Button, Input } from 'react-library';
 <Button variant="primary" size="large" onClick={handleClick}>
   Click Me
 </Button>
+
+<Input
+  label="Email"
+  type="email"
+  placeholder="you@example.com"
+  helperText="We will never share your email."
+  onChange={value => console.log(value)}
+/>
 ```
 
 ## Key Features

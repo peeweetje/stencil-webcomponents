@@ -99,11 +99,12 @@ yarn test
 
 | Component | Tag Name | Description |
 |-----------|----------|-------------|
-| Button | `<my-button>` | Interactive button component with variants, sizes and states |
-| Legend | `<my-legend>` | Color legend for charts and visualizations |
-| Table | `<my-table>` | Data table component with sorting and pagination |
-| Accordion | `<my-accordion>` | Collapsible accordion component |
-| Modal | `<my-modal>` | open and close modal component |
+| Button | `<pv-button>` | Interactive button component with variants, sizes and states |
+| Legend | `<pv-legend>` | Color legend for charts and visualizations |
+| Table | `<pv-table>` | Data table component with sorting and pagination |
+| Accordion | `<pv-accordion>` | Collapsible accordion component |
+| Modal | `<pv-modal>` | open and close modal component |
+| Input | `<pv-input-component>` | Text input with label, validation state and helper text |
 
 ## Best Practices
 

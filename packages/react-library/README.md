@@ -80,6 +80,7 @@ function App() {
 | `<Legend />` | `items`, `orientation` | Color legend for charts and visualizations |
 | `<Table />` | `columns`, `data`, `sortable`, `paginated` | Data table component |
 | `<Accordion />` | `items`, `allowMultiple` | Collapsible accordion component |
+| `<Input />` | `label`, `value`, `placeholder`, `type`, `size`, `disabled`, `required`, `readonly`, `invalid`, `errorMessage`, `helperText`, `fullWidth`, `name`, `onChange`, `onBlur`, `onFocus` | Text input with label, validation state and helper text |
 
 ## Button Component API
 
