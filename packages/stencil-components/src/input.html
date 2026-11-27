@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Component</title>
+  <script type="module" src="/build/stencil-components.esm.js"></script>
+  <link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Stencil Docs</h2>
+      </div>
+      <nav class="nav-menu">
+        <a class="nav-item" href="index.html">Introduction</a>
+        <a class="nav-item" href="accordion.html">Accordion</a>
+        <a class="nav-item" href="badge.html">Badge</a>
+        <a class="nav-item" href="button.html">Button</a>
+        <a class="nav-item" href="card.html">Card</a>
+        <a class="nav-item active" href="input.html">Input</a>
+        <a class="nav-item" href="legend.html">Legend</a>
+        <a class="nav-item" href="modal.html">Modal</a>
+        <a class="nav-item" href="table.html">Table</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <h1>Input Component</h1>
+      <p>Text input with label, sizes, validation state, helper text and full-width support. Emits <code>inputChange</code>, <code>inputFocus</code> and <code>inputBlur</code>.</p>
+
+      <div class="component-preview" style="flex-direction: column; gap: 20px; align-items: stretch; max-width: 520px; margin: 0 auto;">
+        <pv-input-component label="Name" placeholder="Enter your name" helper-text="This is helper text"></pv-input-component>
+        <pv-input-component label="Email" type="email" placeholder="you@example.com" required></pv-input-component>
+        <pv-input-component label="Password" type="password" placeholder="••••••••"></pv-input-component>
+        <pv-input-component label="Invalid" value="bad value" invalid error-message="This field is required"></pv-input-component>
+        <pv-input-component label="Disabled" placeholder="Can't type here" disabled></pv-input-component>
+        <pv-input-component label="Sizes" size="small" placeholder="Small"></pv-input-component>
+        <pv-input-component size="large" placeholder="Large, no label"></pv-input-component>
+        <pv-input-component label="Full width" full-width placeholder="Stretches to container"></pv-input-component>
+      </div>
+
+      <table class="props-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>label</code></td><td>string</td><td>''</td><td>Input label</td></tr>
+          <tr><td><code>value</code></td><td>string</td><td>''</td><td>Input value (mutable)</td></tr>
+          <tr><td><code>placeholder</code></td><td>string</td><td>''</td><td>Placeholder text</td></tr>
+          <tr><td><code>type</code></td><td>text | password | email | number | search | tel | url</td><td>text</td><td>Native input type</td></tr>
+          <tr><td><code>size</code></td><td>small | medium | large</td><td>medium</td><td>Input size</td></tr>
+          <tr><td><code>disabled</code></td><td>boolean</td><td>false</td><td>Disables the input</td></tr>
+          <tr><td><code>required</code></td><td>boolean</td><td>false</td><td>Marks the input required (shows *)</td></tr>
+          <tr><td><code>readonly</code></td><td>boolean</td><td>false</td><td>Makes the input readonly</td></tr>
+          <tr><td><code>invalid</code></td><td>boolean</td><td>false</td><td>Shows the error state</td></tr>
+          <tr><td><code>error-message</code></td><td>string</td><td>''</td><td>Error message (role=alert)</td></tr>
+          <tr><td><code>helper-text</code></td><td>string</td><td>''</td><td>Helper text below the input</td></tr>
+          <tr><td><code>full-width</code></td><td>boolean</td><td>false</td><td>Stretches to container width</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>''</td><td>Native name for forms</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Events</h3>
+      <table class="props-table">
+        <thead><tr><th>Event</th><th>Detail</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>inputChange</code></td><td>string</td><td>Emitted with the new value on every keystroke</td></tr>
+          <tr><td><code>inputFocus</code></td><td>FocusEvent</td><td>Emitted on focus</td></tr>
+          <tr><td><code>inputBlur</code></td><td>FocusEvent</td><td>Emitted on blur</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Methods</h3>
+      <table class="props-table">
+        <thead><tr><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>setFocus()</code></td><td>Programmatically focuses the input</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('pv-input-component').forEach(el =>
+      el.addEventListener('inputChange', e => console.log('inputChange:', e.detail))
+    );
+  </script>
+</body>
+</html>
