@@ -28,7 +28,7 @@ stencil-components/
 Each component is defined with the `@Component()` decorator:
 ```typescript
 @Component({
-  tag: 'my-button',                 // HTML tag name
+  tag: 'pv-button-component',       // HTML tag name
   styleUrl: 'button-component.scss', // Stylesheet
   shadow: true                       // Enable Shadow DOM
 })
@@ -49,7 +49,7 @@ Use `@Prop()` decorator to define public API properties:
 ```
 
 These properties can be set:
-- As HTML attributes: `<my-button variant="secondary" disabled>`
+- As HTML attributes: `<pv-button-component variant="secondary" disabled>`
 - As DOM properties: `button.disabled = true`
 - Framework props binding: `<MyButton variant="primary" />`
 
@@ -71,9 +71,14 @@ handleClick() {
 }
 ```
 
-Listen to events:
+Listen to events in plain JavaScript:
 ```html
-<my-button onButtonClick={handleClick} />
+<pv-button-component id="save-button">Save</pv-button-component>
+<script>
+  document.getElementById('save-button').addEventListener('buttonClick', event => {
+    console.log('Button clicked', event.detail);
+  });
+</script>
 ```
 
 ### 5. Rendering
@@ -114,11 +119,8 @@ When `shadow: true` is set:
 Stencil CLI provides a generator to quickly create new component files:
 
 ```bash
-# Generate new component
-yarn generate my-new-component
-
-# OR with full path
-yarn generate components/my-new-component
+# Generate a new component in this workspace
+yarn workspace stencil-components generate my-new-component
 ```
 
 This will automatically create:
@@ -161,10 +163,7 @@ export class MyNewComponent {
 ```
 
 3. **Create stylesheet `my-new-component.scss`**
-4. **Add export in `src/index.ts`**:
-```typescript
-export * from './components/my-new-component/my-new-component';
-```
+4. **Build the package**. Stencil discovers components under `src/components` automatically; no manual export in `src/index.ts` is needed.
 
 ### Component Naming Rules
 
@@ -180,25 +179,34 @@ export * from './components/my-new-component/my-new-component';
 yarn build
 
 # Build in watch mode for development
-yarn dev
+yarn workspace stencil-components start
 
 # Run tests
-yarn test
+yarn workspace stencil-components test
 ```
 
 ## Usage
 
-### Directly in HTML
-```html
-<script type="module" src="dist/stencil-components/stencil-components.esm.js"></script>
+### Plain HTML
 
-<my-button variant="primary" size="large">Click Me</my-button>
+When serving the built files from your own static host, load the Stencil bundle before using the tags:
+```html
+<script type="module" src="/path-to-stencil-components/dist/stencil-components/stencil-components.esm.js"></script>
+
+<pv-button-component variant="primary" size="large">Click Me</pv-button-component>
+```
+
+For an application using a bundler, import the loader and register the components once at startup:
+```typescript
+import { defineCustomElements } from 'stencil-components/loader';
+
+defineCustomElements(window);
 ```
 
 ### In React
-React wrapper components are automatically generated and available in the `react-library` package:
+This workspace includes hand-written React wrappers in the `react-library` package:
 ```typescript
-import { Button } from '@yourorg/react-library';
+import { Button, Input } from 'react-library';
 
 <Button variant="primary" size="large" onClick={handleClick}>
   Click Me
@@ -217,10 +225,16 @@ import { Button } from '@yourorg/react-library';
 
 ## Available Components
 
-| Component | Tag Name | Description |
-|-----------|----------|-------------|
-| Button | `<my-button>` | Interactive button component with variants, sizes and states |
-| Legend | `<my-legend>` | Color legend for charts and visualizations |
+| Component | Tag Name | Props | Events | Description |
+|-----------|----------|-------|--------|-------------|
+| Accordion | `<pv-accordion-component>` | `items`, `allowMultiple` | `accordionChange` | Expandable sections, single or multiple open |
+| Badge | `<pv-badge-component>` | `variant`, `size`, `rounded`, `filled` | — | Small status labels and counts |
+| Button | `<pv-button-component>` | `variant`, `size`, `disabled`, `fullWidth` | `buttonClick` | Interactive button with variants, sizes and states |
+| Card | `<pv-card-component>` | `heading`, `subtitle`, `imageSrc`, `imageAlt`, `variant`, `padding`, `clickable` | `cardClick` | Flexible card with header, media, body and footer slots |
+| Input | `<pv-input-component>` | `label`, `value`, `placeholder`, `type`, `size`, `disabled`, `required`, `readonly`, `invalid`, `errorMessage`, `helperText`, `fullWidth`, `name` | `inputChange`, `inputFocus`, `inputBlur` | Text input with label, validation state and helper text |
+| Legend | `<pv-legend-component>` | `items`, `legendTitle` | — | Color legend for charts and visualizations |
+| Modal | `<pv-modal-component>` | `isOpen`, `modalTitle`, `showCloseButton`, `closeOnBackdropClick`, `closeOnEscape`, `size` | `modalOpen`, `modalClose` | Dialog with backdrop, escape handling and `open()` / `close()` methods |
+| Table | `<pv-table-component>` | `columns`, `data`, `itemsPerPage`, `enableRowSelection` | `rowSort`, `rowClick`, `actionDelete` | Data table with sorting, filtering and pagination |
 
 ## Best Practices
 
