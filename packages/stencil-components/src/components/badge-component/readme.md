@@ -15,6 +15,13 @@
 | `variant` | `variant` | The badge variant style            | `"danger" \| "outline" \| "primary" \| "secondary" \| "success" \| "warning"` | `'primary'` |
 
 
+## Slots
+
+| Slot | Description      |
+| ---- | ---------------- |
+|      | The default slot |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

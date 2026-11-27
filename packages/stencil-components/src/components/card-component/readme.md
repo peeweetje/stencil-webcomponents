@@ -25,6 +25,16 @@
 | `cardClick` | Emitted when a clickable card is clicked | `CustomEvent<MouseEvent>` |
 
 
+## Slots
+
+| Slot       | Description      |
+| ---------- | ---------------- |
+|            | The default slot |
+| `"footer"` |                  |
+| `"header"` |                  |
+| `"media"`  |                  |
+
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*
